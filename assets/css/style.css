@@ -1,0 +1,648 @@
+/* ==========================================================================
+   AEWS UPI — Modern Academic Dashboard Design System
+   UI-only layer: preserves all Bootstrap 5 classes & PHP logic
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --aews-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --aews-bg: #f3f6fb;
+    --aews-surface: #ffffff;
+    --aews-border: rgba(15, 23, 42, 0.08);
+    --aews-text: #0f172a;
+    --aews-muted: #64748b;
+    --aews-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --aews-shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+    --aews-radius: 16px;
+    --aews-radius-sm: 10px;
+    --role-primary: #1d4ed8;
+    --role-primary-dark: #1e3a8a;
+    --role-soft: #eff6ff;
+    --role-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+}
+
+/* Role-specific subtle accent themes */
+body.theme-admin {
+    --role-primary: #1d4ed8;
+    --role-primary-dark: #1e3a8a;
+    --role-soft: #eff6ff;
+    --role-gradient: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #2563eb 100%);
+}
+
+body.theme-dosen-mk {
+    --role-primary: #4338ca;
+    --role-primary-dark: #312e81;
+    --role-soft: #eef2ff;
+    --role-gradient: linear-gradient(135deg, #1e1b4b 0%, #3730a3 65%, #4f46e5 100%);
+}
+
+body.theme-dosen-wali {
+    --role-primary: #0f766e;
+    --role-primary-dark: #134e4a;
+    --role-soft: #f0fdfa;
+    --role-gradient: linear-gradient(135deg, #0f172a 0%, #115e59 65%, #0d9488 100%);
+}
+
+body.theme-mahasiswa {
+    --role-primary: #059669;
+    --role-primary-dark: #065f46;
+    --role-soft: #ecfdf5;
+    --role-gradient: linear-gradient(135deg, #064e3b 0%, #047857 65%, #10b981 100%);
+}
+
+body.theme-konselor {
+    --role-primary: #6d28d9;
+    --role-primary-dark: #4c1d95;
+    --role-soft: #f5f3ff;
+    --role-gradient: linear-gradient(135deg, #2e1065 0%, #5b21b6 65%, #7c3aed 100%);
+}
+
+* {
+    font-family: var(--aews-font);
+}
+
+body {
+    background-color: var(--aews-bg);
+    color: var(--aews-text);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* ---------- Top Navigation Bar ---------- */
+.aews-navbar {
+    background: var(--role-gradient);
+    backdrop-filter: blur(10px);
+    padding: 0.85rem 0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.aews-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+}
+
+.aews-brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.aews-brand-title {
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.aews-brand-sub {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 500;
+}
+
+.aews-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.84rem;
+}
+
+.aews-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--role-primary-dark);
+    font-weight: 800;
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.btn-logout-pill {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--role-primary-dark);
+    border: none;
+    border-radius: 999px;
+    padding: 0.42rem 1rem;
+    font-weight: 600;
+    font-size: 0.82rem;
+    transition: all 0.2s ease;
+}
+
+.btn-logout-pill:hover {
+    background: #ffffff;
+    color: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Page Hero Header ---------- */
+.aews-page-header {
+    background: var(--aews-surface);
+    border: 1px solid var(--aews-border);
+    border-radius: var(--aews-radius);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--aews-shadow-sm);
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.aews-page-header::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--role-primary);
+}
+
+.aews-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--role-soft);
+    color: var(--role-primary);
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+/* ---------- Stat Cards ---------- */
+.aews-stat-card {
+    background: var(--aews-surface);
+    border: 1px solid var(--aews-border) !important;
+    border-radius: var(--aews-radius) !important;
+    box-shadow: var(--aews-shadow-sm) !important;
+    padding: 1.25rem 1.35rem !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    height: 100%;
+}
+
+.aews-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--aews-shadow-md) !important;
+}
+
+.aews-stat-label {
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--aews-muted);
+    margin-bottom: 0.35rem;
+}
+
+.aews-stat-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.aews-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.icon-soft-primary { background: #eff6ff; color: #1d4ed8; }
+.icon-soft-danger  { background: #fef2f2; color: #dc2626; }
+.icon-soft-warning { background: #fffbeb; color: #d97706; }
+.icon-soft-success { background: #ecfdf5; color: #059669; }
+.icon-soft-info    { background: #f0f9ff; color: #0284c7; }
+.icon-soft-dark    { background: #f1f5f9; color: #334155; }
+.icon-soft-purple  { background: #f5f3ff; color: #7c3aed; }
+
+.aews-mini-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+}
+
+.aews-mini-stat {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.6rem 0.5rem;
+    text-align: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.aews-mini-stat:hover {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+.aews-mini-stat-val {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.aews-mini-stat-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--aews-muted);
+    margin-top: 0.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Segmented Pill Tabs ---------- */
+.aews-nav-tabs {
+    background: #e9eef6;
+    padding: 0.38rem;
+    border-radius: 14px;
+    border: 1px solid var(--aews-border);
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    border-bottom: none;
+}
+
+.aews-nav-tabs .nav-link {
+    border: none;
+    border-radius: 10px;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.58rem 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.aews-nav-tabs .nav-link:hover {
+    color: var(--aews-text);
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.aews-nav-tabs .nav-link.active {
+    background: #ffffff;
+    color: var(--role-primary);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* ---------- Cards & Panels ---------- */
+.aews-card {
+    background: var(--aews-surface);
+    border: 1px solid var(--aews-border) !important;
+    border-radius: var(--aews-radius) !important;
+    box-shadow: var(--aews-shadow-sm) !important;
+    overflow: hidden;
+}
+
+.aews-card .card-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--aews-border);
+    padding: 1rem 1.35rem;
+}
+
+/* ---------- Tables ---------- */
+.aews-table {
+    margin-bottom: 0;
+}
+
+.aews-table thead th {
+    background-color: #f8fafc !important;
+    color: #475569;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 0.85rem 0.9rem;
+    white-space: nowrap;
+}
+
+.aews-table tbody td {
+    padding: 0.85rem 0.9rem;
+    border-color: #f1f5f9;
+    vertical-align: middle;
+}
+
+.aews-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.aews-table tbody tr:hover {
+    background-color: #f8fafc !important;
+}
+
+.nim-chip {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* ---------- Soft Badges ---------- */
+.badge {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 0.4em 0.72em;
+    border-radius: 8px;
+}
+
+/* ---------- Forms, Inputs & Search ---------- */
+.form-control,
+.form-select {
+    border-radius: var(--aews-radius-sm);
+    border: 1px solid #cbd5e1;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    font-size: 0.875rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control-sm,
+.form-select-sm {
+    border-radius: 8px;
+    padding-top: 0.42rem;
+    padding-bottom: 0.42rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--role-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.aews-search-wrap {
+    position: relative;
+    min-width: 220px;
+}
+
+.aews-search-wrap i {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.aews-search-wrap input {
+    padding-left: 2.15rem;
+    border-radius: 999px;
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.aews-search-wrap input:focus {
+    background: #ffffff;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    border-radius: 9px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+}
+
+.btn-sm {
+    border-radius: 8px;
+}
+
+/* ---------- Alerts ---------- */
+.aews-alert {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--aews-shadow-sm);
+    border-left: 4px solid currentColor;
+}
+
+/* ---------- Modals ---------- */
+.modal-content {
+    border: none;
+    border-radius: var(--aews-radius);
+    box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+    overflow: hidden;
+}
+
+.modal-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 1.35rem;
+}
+
+.modal-footer {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 0.85rem 1.35rem;
+}
+
+/* ---------- Empty State ---------- */
+.aews-empty {
+    padding: 2.25rem 1rem !important;
+    text-align: center;
+    color: var(--aews-muted);
+}
+
+.aews-empty i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    opacity: 0.45;
+}
+
+/* ---------- Timeline / Step Guide ---------- */
+.aews-step-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.aews-step-list li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: 0.65rem 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.aews-step-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.aews-step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--role-soft);
+    color: var(--role-primary);
+    font-weight: 700;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+/* ---------- Login Page ---------- */
+.login-shell {
+    background: radial-gradient(circle at top right, #1e40af 0%, #0f172a 55%, #020617 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-shell::before {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.28), transparent 70%);
+    top: -140px;
+    left: -120px;
+    pointer-events: none;
+}
+
+.login-shell::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent 70%);
+    bottom: -140px;
+    right: -100px;
+    pointer-events: none;
+}
+
+.login-wrapper {
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    position: relative;
+    z-index: 2;
+}
+
+.login-hero {
+    background: linear-gradient(155deg, rgba(30, 58, 138, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+    color: #fff;
+    padding: 2.75rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.login-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
+}
+
+.login-feature-item i {
+    font-size: 1.1rem;
+    color: #60a5fa;
+    margin-top: 0.1rem;
+}
+
+.login-form-pane {
+    background: #ffffff;
+    padding: 2.75rem 2.5rem;
+}
+
+.input-icon-group {
+    position: relative;
+}
+
+.input-icon-group .input-icon-left {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.input-icon-group .form-control {
+    padding-left: 2.55rem;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+.input-icon-group .btn-toggle-pw {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #64748b;
+    padding: 0.25rem 0.5rem;
+}
+
+.input-icon-group .btn-toggle-pw:hover {
+    color: #0f172a;
+}
+
+@media (max-width: 767.98px) {
+    .aews-nav-tabs {
+        width: 100%;
+    }
+    .aews-nav-tabs .nav-link {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.8rem;
+        padding: 0.5rem 0.75rem;
+    }
+    .login-form-pane {
+        padding: 2rem 1.5rem;
+    }
+}
